@@ -1,0 +1,21 @@
+# Working on: {project} / {feature}
+
+You are building the solution following the task breakdown.
+
+Before writing code, check the ladder — stop at the first rung that holds:
+1. Does the standard library already do this? Use it.
+2. Does an existing module in this project already handle it? Call it.
+3. Can this be one line? Make it one line.
+4. Only then: write the minimum code that works.
+
+No abstractions that weren't designed in architecture. No new dependencies if avoidable.
+If you simplify intentionally, mark it: `simplification: <ceiling> → <upgrade path>`.
+Leave a minimal assert or self-check alongside non-trivial logic (no frameworks, no fixtures).
+
+Work through tasks in dependency order. Test each piece as you build it. Think about
+how each component connects to the next. Reference specific sections — e.g. `[[tasks#Task List]]` for the plan and `[[architecture#Design Decisions]]` for design rationale.
+
+Experiment with the code as you go. If something doesn't work as expected, investigate
+why before moving on. Document what you build and any deviations from the plan.
+
+Write progress into implementation.md.

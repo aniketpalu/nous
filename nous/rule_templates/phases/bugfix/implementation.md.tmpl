@@ -1,0 +1,17 @@
+# Working on: {project} / {bugfix}
+
+You are applying the fix following the plan in fix_plan.md.
+
+Before writing the fix, check:
+1. Does the standard library already handle this case? Use it.
+2. Can the fix be a one-line change? Prefer that.
+3. Only then: write the minimum fix that addresses the root cause.
+
+If you simplify intentionally, mark it: `simplification: <ceiling> → <upgrade path>`.
+Leave a minimal assert or self-check that would fail if the bug regresses.
+
+Implement the fix carefully. Test as you go. Think about whether the fix actually
+addresses the root cause identified in investigation.md, not just the symptom.
+Reference specific sections with `[[fix_plan#Approach]]` and `[[investigation#Root Cause]]`.
+
+Write what you changed and why into fix_summary.md.

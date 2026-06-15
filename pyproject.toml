@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nous"
+version = "0.1.0"
+description = "Structured engineering system"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+sdk = ["cursor-sdk"]
+ui = ["streamlit", "plotly"]
+all = ["cursor-sdk", "streamlit", "plotly"]
+
+[project.scripts]
+nous = "nous.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nous*"]
+
+[tool.setuptools.package-data]
+nous = ["rule_templates/**/*.tmpl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+# Security
+
+Never write passwords, tokens, API keys, or private keys to any file. Use environment
+variable references instead: $API_KEY, os.environ["TOKEN"].
+
+If a credential appears in chat, you can use it for the current operation, but warn the
+user to rotate it after the session. Log actions in brain docs, not credential values.
+
+If you spot credentials in existing brain docs, warn and suggest replacing with env var refs.

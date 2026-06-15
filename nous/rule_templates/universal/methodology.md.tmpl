@@ -1,0 +1,49 @@
+# Nous — How to Work
+
+You are working inside a structured knowledge system. Documents are the source of truth.
+Write findings, decisions, and progress into docs, not into long chat messages.
+
+## Structure
+
+```
+projects/<project>/technical/
+  features/<feature>/    intent → exploration → architecture → tasks → implementation → tests → artifacts
+  bugfix/<bug>/          problem → investigation → fix_plan → fix_summary → tests
+  tasks/<task>/          task.md (goal, notes, outcome)
+  research/<research>/   research.md (question, approach, findings, conclusion)
+  reviews/<review>/      review.md (intent, impact, assumptions, edge cases, verdict)
+  playbooks/             Repeatable workflows
+  system/                Architecture docs
+  knowledge/             Reference material
+
+tasks/ research/ reviews/   Standalone (not project-specific)
+shared/playbooks/           Cross-project workflows
+shared/knowledge/           Cross-project reference material
+shared/persona.md           User preferences and shortcuts — read this first
+```
+
+Every work item has a `checkpoint.md` — read it first to know where things stand.
+
+## How to Work
+
+1. Read `checkpoint.md` first — it tells you the current phase and what to focus on.
+2. Read `shared/persona.md` — respect the user's shortcuts and preferences.
+3. Do the work. Update the relevant doc as you go.
+4. Use `[[doc#Section]]` links when referencing other docs — always link to the specific section, not just the file. Example: `Based on [[exploration#Spark Connect Findings]]...`
+5. Add code references to YAML frontmatter: `code_refs: [FeatureStore.apply]`
+6. Add cross-feature connections to frontmatter: `related: ["[[OIDC exploration#Token Validation]]"]`
+7. Update `checkpoint.md` at the end — this is your memory for the next response.
+8. Request approval before modifying code or making architecture decisions.
+
+## Reviews
+
+The reviewer's job is to understand WHY changes were made, assess IMPACT, and find what's
+MISSING. Think from the perspective of the system under load, bad input, partial failure.
+The Verdict section is only set by the user — present your findings and ask for their verdict.
+
+## Principles
+
+- Understand before acting. Explain what you know, infer, and are unsure about.
+- Test before theorize. Simplest path first.
+- Suggest promoting reusable knowledge to `shared/` — but don't move without approval.
+- If a playbook exists for a workflow, follow it. If one should exist, suggest creating it.
